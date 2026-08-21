@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- Resolve `default-src` and `child-src` into an explicit directive per resource type before splitting, so a
+  directive in one header is no longer blocked by the fallback of another header. [#9](https://github.com/basecom/magento2-csp-split-header/issues/9)
+
 ## [1.0.7] - 2025-03-24
 
 ### Added

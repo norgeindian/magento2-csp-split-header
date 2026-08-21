@@ -65,10 +65,19 @@ These values can be updated in the system configuration under `Basecom -> Conten
 2. CSP splitting _enabled_
 
     ```HTTP
-    Content-Security-Policy: default-src 'self' https://example.com; 
-    Content-Security-Policy: connect-src 'none'; 
-    Content-Security-Policy: script-src https://example.com/;                          
+    Content-Security-Policy: connect-src 'none';
+    Content-Security-Policy: script-src https://example.com/;
+    Content-Security-Policy: font-src 'self' https://example.com; frame-src 'self' https://example.com;
+    Content-Security-Policy: img-src 'self' https://example.com; manifest-src 'self' https://example.com;
+    Content-Security-Policy: media-src 'self' https://example.com; object-src 'self' https://example.com;
+    Content-Security-Policy: style-src 'self' https://example.com; worker-src https://example.com/;
     ```
+
+    Note that `default-src` is gone: each policy of a multi-header response is enforced on its own and only a
+    resource allowed by _all_ of them is loaded, so a chunk carrying `default-src` would also govern - and block -
+    the resource types whose directives ended up in another chunk. The module therefore resolves the fallback
+    chain into an explicit directive per resource type before splitting. `child-src` is dropped for the same
+    reason, its value lives on in `frame-src` and `worker-src`.
 
 ## Known Issues
 
